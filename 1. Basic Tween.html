@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Staatliches&display=swap');
+
+        :root {
+            --primary-color: #e10600;
+            --text-color: #333;
+            --code-bg: #f3f4f6;
+        }
+
+        body {
+            font-family: 'Arial', system-ui, -apple-system, sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            padding: 1rem;
+        }
+
+        h1 {
+            font-family: 'Staatliches', cursive;
+            font-size: 48px !important;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        .hover-text {
+            font-family: 'Staatliches', cursive;
+            font-size: 60px !important;
+            color: white;       
+         }
+
+        .example-block {
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            background-color: white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .star img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        .monster img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            padding: 1rem;
+            border-radius: 0.375rem;
+            overflow-x: auto;
+            font-size: 0.875rem;
+            line-height: 1.7;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        .buttons button {
+            transition: all 0.2s ease-in-out;
+        }
+
+        .buttons button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Navigation Menu Styles */
+        .nav-menu {
+            position: sticky;
+            top: 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item {
+            background: #f3f4f6;
+            border: 2px solid transparent;
+            border-radius: 0.5rem;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .nav-item:hover {
+            background: #e5e7eb;
+            transform: translateY(-2px);
+        }
+
+        .nav-item.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+    </style>
+
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div class="space-50vh lightBG"></div>
+
+    <!-- Navigation Menu -->
+    <nav class="nav-menu">
+        <ul class="nav-list" id="navMenu">
+            <!-- Menu items will be generated dynamically -->
+        </ul>
+    </nav>
+
+    <div class="racesWrapper">
+        <section class="mb-12 content-section active" data-section="grundlagen">
+            <h1>Es gibt 3 wichtige Aspekte bei GSAP</h1>
+            <a href="https://www.creativecodingclub.com/courses/take/FreeGSAP3Express/texts/16605508-welcome-to-the-course" target="_blank" class="underline text-blue-600 hover:text-blue-800 mb-8 inline-block">
+                Video Einführung in GSAP
+            </a>
+            <div class="example-block mb-8">
+                <h2 class="text-xl mb-4">1. Einfaches Tween x to()</h2>
+                <div class="buttons flex gap-4 mb-8">
+                    <button id="play"
+                        class="one btn bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Play
+                    </button>
+                    <button id="pause"
+                        class="one bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Pause
+                    </button>
+                    <button id="reverse"
+                        class="one bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Reverse
+                    </button>
+                    <button id="restart"
+                        class="one bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Restart
+                    </button>
+                </div>
+                <div class="star beispiel-1"><img src="./assets/star.png" alt="Star animation" /></div>
+            </div>
+
+            <div class="example-block mb-8">
+                <h2 class="text-xl mb-4">2. Einfaches Tween x to() mit Stagger</h2>
+                <div class="buttons flex gap-4 mb-8">
+                    <button id="play"
+                        class="two bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Play
+                    </button>
+                    <button id="pause"
+                        class="two bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Pause
+                    </button>
+                    <button id="reverse"
+                        class="two bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Reverse
+                    </button>
+                    <button id="restart"
+                        class="two bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Restart
+                    </button>
+                </div>
+                <div class="flex gap-4">
+                    <div class="star beispiel-2"><img src="./assets/star.png" alt="Stagger star 1" /></div>
+                    <div class="star beispiel-2"><img src="./assets/star.png" alt="Stagger star 2" /></div>
+                    <div class="star beispiel-2"><img src="./assets/star.png" alt="Stagger star 3" /></div>
+                </div>
+            </div>
+
+            <div class="example-block mb-8">
+                <h2 class="text-xl mb-4">3. Tween mit from() und fromTo()</h2>
+                <div class="buttons flex gap-4 mb-8">
+                    <button id="play"
+                        class="three bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Play
+                    </button>
+                    <button id="pause"
+                        class="three bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Pause
+                    </button>
+                    <button id="reverse"
+                        class="three bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Reverse
+                    </button>
+                    <button id="restart"
+                        class="three bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Restart
+                    </button>
+                </div>
+                <div class="monster beispiel-3"><img src="./assets/monster.png" alt="Monster animation" /></div>
+            </div>
+        </section>
+
+        <section class="mb-12 content-section" data-section="zusatzfunktionen">
+            <h1>Zusatzfunktionen</h1>
+            <div class="example-block mb-8">
+                <h2 class="text-xl mb-4">Delay, repeat und Yoyo</h2>
+
+                <pre class="bg-gray-100 p-4 rounded mb-4">
+gsap.to(".monster img", {
+    duration: 2,
+    x: 600,
+    delay: 2
+});
+
+gsap.to(".monster img", {
+    duration: 2,
+    x: 600,
+    repeat: 1,
+    yoyo: true,
+    delay: 2
+});</pre>
+
+                <div class="buttons flex gap-4 mb-8">
+                    <button id="play"
+                        class="four bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Play
+                    </button>
+                    <button id="pause"
+                        class="four bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Pause
+                    </button>
+                    <button id="reverse"
+                        class="four bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Reverse
+                    </button>
+                    <button id="restart"
+                        class="four bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Restart
+                    </button>
+                </div>
+                <div class="monster beispiel-4"><img src="./assets/monster.png" alt="Monster with effects" /></div>
+            </div>
+        </section>
+
+        <section class="mb-12 content-section" data-section="easing">
+            <h1>Easing</h1>
+            <div class="example-block mb-8">
+                <h2 class="text-xl mb-4">Linear, bounce.inOut.In, elastic, back, back(number)</h2>
+                <pre class="bg-gray-100 p-4 rounded mb-4">
+gsap.to(".monster img", {
+    duration: 2,
+    x: 600,
+    ease: "back(6)",
+    delay: 2
+});</pre>
+<div class="buttons flex gap-4 mb-8">
+                    <button id="play"
+                        class="five bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Play
+                    </button>
+                    <button id="pause"
+                        class="five bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Pause
+                    </button>
+                    <button id="reverse"
+                        class="five bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Reverse
+                    </button>
+                    <button id="restart"
+                        class="five bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Restart
+                    </button>
+                </div>
+                <div class="flex gap-8">
+                    <div class="monster beispiel-5"><img src="./assets/star.png" alt="Back easing" /></div>
+                    <div class="monster beispiel-6"><img src="./assets/star.png" alt="Bounce easing" /></div>
+                </div>
+                <a class="underline text-blue-600 hover:text-blue-800" href="https://greensock.com/docs/v3/Eases"
+                    target="_blank">
+                    Mehr zu GSAP Easing
+                </a>
+            </div>
+        </section>
+
+        <section class="mb-12 content-section" data-section="stagger">
+            <h1>Stagger mit erweiterten Optionen</h1>
+            <div class="example-block mb-8">
+                <pre class="bg-gray-100 p-4 rounded mb-4">
+gsap.to(".monster img", {
+    y: -100,
+    stagger: {
+        amount: 1,    // die gesamte Zeit der Animationen aller Elemente
+        each: 0.2,    // Zeit zwischen den einzelnen Animationen
+        from: "end"   // mögliche Optionen: start, center, edges, random, index, end
+    }
+});</pre>
+<div class="buttons flex gap-4 mb-8">
+                    <button id="play"
+                        class="seven bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Play
+                    </button>
+                    <button id="pause"
+                        class="seven bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Pause
+                    </button>
+                    <button id="reverse"
+                        class="seven bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Reverse
+                    </button>
+                    <button id="restart"
+                        class="seven bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Restart
+                    </button>
+                </div>
+                <div class="stagger-container flex gap-4">
+                    <div class="monster monstar-stagger beispiel-7"><img src="./assets/monster.png"
+                            alt="Stagger monster 1" /></div>
+                    <div class="monster monstar-stagger beispiel-8"><img src="./assets/monster.png"
+                            alt="Stagger monster 2" /></div>
+                    <div class="monster monstar-stagger beispiel-9"><img src="./assets/monster.png"
+                            alt="Stagger monster 3" /></div>
+                    <div class="monster monstar-stagger beispiel-10"><img src="./assets/monster.png"
+                            alt="Stagger monster 4" /></div>
+                    <div class="monster monstar-stagger beispiel-11"><img src="./assets/monster.png"
+                            alt="Stagger monster 5" /></div>
+                    <div class="monster monstar-stagger beispiel-12"><img src="./assets/monster.png"
+                            alt="Stagger monster 6" /></div>
+                    <div class="monster monstar-stagger beispiel-13"><img src="./assets/monster.png"
+                            alt="Stagger monster 7" /></div>
+                    <div class="monster monstar-stagger beispiel-14"><img src="./assets/monster.png"
+                            alt="Stagger monster 8" /></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12 content-section" data-section="funktionen">
+            <h1>GSAP Funktionen</h1>
+            <div class="example-block">
+                <p class="mb-4">Es gibt Funktionen im GSAP Objekt, die man verwenden kann, z.B play, pause, reverse,
+                    restart.</p>
+                <p class="mb-4">Natürlich kann man diese aufrufen mit eigenen Funktionen.</p>
+                <p class="mb-4">Wichtig ist, dass man im Tween bereits die Animation paused:true stellt, sonst beginnt
+                    sie beim Laden der Seite bereits zu spielen.</p>
+                <div class="buttons flex gap-4 mb-8">
+                    <button id="play"
+                        class="eight bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Play
+                    </button>
+                    <button id="pause"
+                        class="eight bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Pause
+                    </button>
+                    <button id="reverse"
+                        class="eight bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Reverse
+                    </button>
+                    <button id="restart"
+                        class="eight bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-all duration-200">
+                        Restart
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-8">
+                    <div class="star beispiel-15">
+                        <img src="./assets/star.png" alt="Interactive star" />
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="mb-12 content-section" data-section="transformorigin">
+            <h1>Ausgangspunkt der Animation definieren "transformOrigin"</h1>
+            <p>
+                Der transformOrigin ist der Punkt, um den sich ein Element dreht oder skaliert. Standardmässig ist dieser Punkt in der Mitte des Elements. Man kann ihn jedoch anpassen, um interessante Effekte zu erzielen.<br><br>
+                Es ist auch möglich, den transformOrigin in Prozentwerten oder Schlüsselwörtern wie "top left", "center center" oder "bottom right" anzugeben. Dies ermöglicht eine präzise Steuerung des Ursprungs der Transformation.<br><br>
+                Man kann auch minus Werte verwenden, um den Ursprungspunkt außerhalb des Elements zu platzieren, was zu dramatischeren Effekten führen kann.
+            </p><br>
+            <p class="codepen" data-height="700" data-default-tab="result" data-slug-hash="BaqxWPd" data-user="snorkltv" style="height: 700px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;">
+                <span>See the Pen <a href="https://codepen.io/snorkltv/pen/BaqxWPd">transformOrigin keywords and percentages</a> by Snorkl.tv (<a href="https://codepen.io/snorkltv">@snorkltv</a>) on <a href="https://codepen.io">CodePen</a>.</span>
+            </p>
+            <script async src="https://cpwebassets.codepen.io/assets/embed/ei.js"></script>
+        </section>
+        <section class="mb-12 content-section" data-section="probleme">
+            <h1>Tween Probleme und wie man sie löst</h1>
+            <p>Bei schnellem Hover über ein Element kann es zu Problemen mit der Tween-Animation kommen. Um dies zu vermeiden, sollte man sicherstellen, dass die Animation nicht unterbrochen wird. Dazu am besten <b>fromTo</b> verwenden, dann und immer von 0 bis zur Zielposition animieren.</p> <br>
+            <pre class="bg-gray-100 p-4 rounded mb-4">
+document.querySelector('.circle').addEventListener('mouseenter', () => {
+    gsap.fromTo('.innerCircle', 
+        { scale: 0 },
+        { scale: 1, duration: 0.3, ease: "circular" }
+    );
+});</pre>
+<br>
+            
+            <div class="circle absolute bg-blue-500 w-48 h-48 border-2 rounded-[50vw] pointer border-black flex items-center justify-center">
+                <div class="innerCircle absolute bg-red-500 w-48 h-48 border-2 rounded-[50vw] pointer border-black flex items-center justify-center relative hover:bg-red-500 hover:text-white pointer "></div>
+                <div class="hover-text pointer text absolute text-3xl">Hover</div>
+            </div>
+            
+        </section>
+    </div>
+
+    <div class="space-100vh lightBG"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Add CSS for content sections directly
+            const style = document.createElement('style');
+            style.textContent = `
+                .content-section { display: none !important; }
+                .content-section.show { display: block !important; }
+            `;
+            document.head.appendChild(style);
+
+            // Initialize Navigation Menu
+            const sections = [
+                { id: 'grundlagen', title: 'Es gibt 3 wichtige Aspekte bei GSAP' },
+                { id: 'zusatzfunktionen', title: 'Zusatzfunktionen' },
+                { id: 'easing', title: 'Easing' },
+                { id: 'stagger', title: 'Stagger mit erweiterten Optionen' },
+                { id: 'funktionen', title: 'GSAP Funktionen' },
+                { id: 'transformorigin', title: 'Ausgangspunkt der Animation definieren "transformOrigin"' },
+                { id: 'probleme', title: 'Tween Probleme und wie man sie löst' }
+            ];
+
+            const navMenu = document.getElementById('navMenu');
+            
+            // Create menu items
+            sections.forEach((section, index) => {
+                const li = document.createElement('li');
+                li.className = `nav-item ${index === 0 ? 'active' : ''}`;
+                li.textContent = section.title;
+                li.onclick = function() { 
+                    showSection(section.id, this); 
+                };
+                navMenu.appendChild(li);
+            });
+
+            // Show section function
+            function showSection(sectionId, clickedItem) {
+                // Hide all sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.style.display = 'none';
+                    section.classList.remove('show');
+                });
+                
+                // Show target section
+                const targetSection = document.querySelector(`[data-section="${sectionId}"]`);
+                if (targetSection) {
+                    targetSection.style.display = 'block';
+                    targetSection.classList.add('show');
+                }
+                
+                // Update active menu item
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                if (clickedItem) {
+                    clickedItem.classList.add('active');
+                }
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Show first section initially
+            showSection('grundlagen', document.querySelector('.nav-item'));            // Beispiel 1
+            const tween1 = gsap.to(".beispiel-1 img", {
+                x: '90vw',
+                rotate: 360,
+                ease: "power1.inOut",
+                duration: 2,
+                paused: true
+            });
+            // Beispiel 2 - mit Stagger 
+            const tween2 = gsap.to(".beispiel-2 img", {
+                x: '90vw',
+                rotate: 360,
+                ease: "power1.inOut",
+                duration: 2,
+                scale: 0.5,
+                stagger: 0.2,
+                paused: true
+            });
+            // Beispiel 3 - mit from() und fromTo()
+            const tween3 = gsap.fromTo(".beispiel-3 img", {
+                x: '0',
+                rotate: -360,
+                scale: 1.2,
+            }, {
+                x: '80vw',
+                rotate: 360,
+                scale: 3,
+                duration: 2,
+                delay: 2,
+                repeat: 1,
+                yoyo: true,
+                paused: true
+            });
+            // Beispiel 4 - mit repeat und yoyo
+            const tween4 = gsap.to(".beispiel-4 img", {
+                x: '80vw',
+                rotate: 360,
+                ease: "power1.inOut",
+                duration: 2,
+                delay: 2,
+                repeat: 3, // -1 für unendlich
+                yoyo: true,
+                paused: true
+            }, { delay: 2 });
+            // Beispiel 5 - mit easing
+            const tween5 = gsap.to(".beispiel-5 img", {
+                x: '200',
+                ease: "back(6)",
+                duration: 1,
+                paused: true
+            });
+            const tween6 = gsap.to(".beispiel-6 img", {
+                x: '200',
+                ease: "bounce",
+                duration: 1,
+                paused: true
+            });
+            // Beispiel 6 - Stagger mit Möglichkeiten
+            const tween7 = gsap.to(".monstar-stagger img", {
+                y: -100,
+                repeat: 1,
+                yoyo: true,
+                stagger: {
+                    amount: 0.2, // die gesamte Zeit der Animationen aller Elemente
+                    //each: 0.2, // Zeit zwischen den einzelnen Animationen
+                    from: "center", // mögliche Optionen: start, center, edges, random, index, end
+                },
+                paused: true
+            });
+            // Beispiel 7 - GSAP Funktionen
+            const tween8 = gsap.to(".beispiel-15 img", {
+                x: '80vw',
+                rotate: 360,
+                ease: "power1.inOut",
+                duration: 2,
+                paused: true
+            });
+
+            // Tween probleme lösen mit fromTo
+            document.querySelector('.circle').addEventListener('mouseenter', () => {
+                gsap.fromTo('.innerCircle', 
+                    { scale: 0 },
+                    { scale: 1, duration: 0.3, ease: "circular" }
+                );
+            });
+
+            // Add event listeners to all play buttons
+            document.querySelectorAll("#play").forEach(button => {
+                button.addEventListener("click", (event) => {
+                    const elementClicked = event.currentTarget.classList[0];
+                    switch (elementClicked) {
+                        case "one":
+                            tween1.play();
+                            break;
+                        case "two":
+                            tween2.play();
+                            break;
+                        case "three":
+                            tween3.play();
+                            break;
+                        case "four":
+                            tween4.play();
+                            break;
+                        case "five":
+                            tween5.play();
+                            tween6.play();
+                            break;
+                        case "six":
+                            tween5.play();
+                            tween6.play();
+                            break;
+                        case "seven":
+                            tween7.play();
+                            break;
+                        default:
+                            tween8.play();
+                            break;
+                    }
+                });
+            });
+
+            // Add event listeners to all pause buttons
+            document.querySelectorAll("#pause").forEach(button => {
+                button.addEventListener("click", (event) => {
+                    const elementClicked = event.currentTarget.classList[0];
+                    switch (elementClicked) {
+                        case "one":
+                            tween1.pause();
+                            break;
+                        case "two":
+                            tween2.pause();
+                            break;
+                        case "three":
+                            tween3.pause();
+                            break;
+                        case "four":
+                            tween4.pause();
+                            break;
+                        case "five":
+                            tween5.pause();
+                            tween6.pause();
+                            break;
+                        case "six":
+                            tween5.pause();
+                            tween6.pause();
+                            break;
+                        case "seven":
+                            tween7.pause();
+                        default:
+                            tween8.pause();
+                            break;
+                    }
+                });
+            });
+
+            // Add event listeners to all reverse buttons
+            document.querySelectorAll("#reverse").forEach(button => {
+                button.addEventListener("click", (event) => {
+                    const elementClicked = event.currentTarget.classList[0];
+                    switch (elementClicked) {
+                        case "one":
+                            tween1.reverse();
+                            break;
+                        case "two":
+                            tween2.reverse();
+                            break;
+                        case "three":
+                            tween3.reverse();
+                            break;
+                        case "four":
+                            tween4.reverse();
+                            break;
+                        case "five":
+                            tween5.reverse();
+                            tween6.reverse();
+                            break;
+                        case "six":
+                            tween5.reverse();
+                            tween6.reverse();
+                            break;
+                        case "seven":
+                            tween7.reverse();
+                            break;
+                        default:
+                            tween8.reverse();
+                            break;
+                    }
+                });
+            });
+
+            // Add event listeners to all restart buttons
+            document.querySelectorAll("#restart").forEach(button => {
+                button.addEventListener("click", (event) => {
+                    const elementClicked = event.currentTarget.classList[0];
+                    switch (elementClicked) {
+                        case "one":
+                            tween1.pause();
+                            tween1.restart();
+                            break;
+                        case "two":
+                            tween2.pause();
+                            tween2.restart();
+                            break;
+                        case "three":
+                            tween3.pause();
+                            tween3.restart();
+                            break;
+                        case "four":
+                            tween4.pause();
+                            tween4.restart();
+                            break;
+                        case "five":
+                            tween5.pause();
+                            tween5.restart();
+                            tween6.pause();
+                            tween6.restart();
+                            break;
+                        case "six":
+                            tween5.pause();
+                            tween5.restart();
+                            tween6.pause();
+                            tween6.restart();
+                            break;
+                        case "seven":
+                            tween7.pause();
+                            tween7.restart();
+                            break;
+                        default:
+                            tween8.pause();
+                            tween8.restart();
+                            break;
+                    }
+                });
+            });
+
+            
+        });
+
+    </script>
+
+</body>
+
+</html>

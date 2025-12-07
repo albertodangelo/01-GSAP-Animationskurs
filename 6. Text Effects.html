@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/GSDevTools.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/TextPlugin.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Staatliches&display=swap');
+
+        :root {
+            --primary-color: #e10600;
+            --text-color: #333;
+            --code-bg: #f3f4f6;
+        }
+
+        body {
+            font-family: 'Arial', system-ui, -apple-system, sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            padding: 1rem;
+        }
+
+        h1 {
+            font-family: 'Staatliches', cursive;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        .wrapper-lines {
+            display: flex;
+            visibility: hidden;
+            align-items: center;
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+        
+        .wrapper-lines .text-split-lines {
+            transform-style: preserve-3d;
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1 class="header-text text-6xl font-bold text-center my-8 h-[80px]"></h1>
+    <div class="wrapper-buttons">
+        <button id="start-chars-btn" class="bg-red-600 text-white px-6 py-3 rounded-lg mr-4">Start Chars
+            Animation</button>
+        <button id="start-words-btn" class="bg-red-600 text-white px-6 py-3 rounded-lg">Start Words Animation</button>
+        <button id="start-lines-btn" class="bg-red-600 text-white px-6 py-3 rounded-lg ml-4">Start Lines
+            Animation</button>
+    </div>
+    <div class="wrapper text-split">
+        <p class="text-split text-6xl text-center">
+            Watch this text animate with GSAP's TextPlugin! It types itself out and then erases itself in a smooth loop.
+        </p>
+        <br /><br />
+    </div>
+    <div class="wrapper-words">
+        <p class="text-split-word text-6xl text-center">
+            Watch this text animate with GSAP's TextPlugin! It's a word-by-word animation effect.
+        </p>
+    </div>
+    <div class="wrapper-lines">
+        <p class="text-split-lines text-6xl text-center">
+            Watch this text animate with GSAP's TextPlugin! It's a line-by-line animation effect. I need more text to
+            make multiple lines. Much more text to see the effect clearly. still more text. even more text. almost
+            there. okay that's enough now.
+        </p>
+    </div>
+    <script>
+        // use a script tag or an external JS file
+        document.addEventListener("DOMContentLoaded", (event) => {
+
+
+            gsap.registerPlugin(GSDevTools, SplitText, TextPlugin)
+            // gsap code here!
+            // Animate text typing and deleting
+            const text = "Text Animation with GSAP with TextPlugin!";
+            gsap.to(".header-text", {
+                duration: 4,
+                text: text,
+                ease: "power1.in"
+            });
+
+
+
+            // Split text into characters for animation
+            console.log("initChars");
+            gsap.set(".wrapper", {
+                autoAlpha: 1
+            });
+            let splitChars = new SplitText(".text-split", { type: "chars" });
+            let animationChar = gsap.timeline({ paused: true });
+            animationChar.from(splitChars.chars, { opacity: 0, stagger: 0.05, ease: "back.out(1.7)" });
+
+            const wrapper = document.querySelector('.wrapper');
+            const wordwrapper = document.querySelector('.wrapper-words');
+            const linewrapper = document.querySelector('.wrapper-lines');
+            wrapper.style.display = 'block';
+            wordwrapper.style.display = 'none';
+            linewrapper.style.display = 'block';
+
+            // Button to start words animation
+            document.getElementById("start-chars-btn").addEventListener("click", () => {
+
+                animationChar.restart();
+                if (wrapper.style.display === 'none') {
+                    wrapper.style.display = 'block';
+                    wordwrapper.style.display = 'none';
+                    linewrapper.style.display = 'none';
+                }
+
+            });
+
+
+            // Split text into words for additional effects
+            gsap.set(".wrapper-words", {
+                autoAlpha: 1
+            });
+            let splitWords = new SplitText(".text-split-word", { type: "words" });
+            let wordAnimation = gsap.timeline({ paused: true });
+            console.log(splitWords.words);
+            wordAnimation.from(splitWords.words, { opacity: 0, rotation: -40, scale: 0.5, stagger: 0.1, ease: "back.out(1.7)" });
+
+
+            // Button to start words animation
+            document.getElementById("start-words-btn").addEventListener("click", () => {
+                if (wordwrapper.style.display === 'none') {
+                    wordwrapper.style.display = 'block';
+                    wrapper.style.display = 'none';
+                    linewrapper.style.display = 'none';
+                }
+                wordAnimation.restart();
+            });
+
+            // Split text into lines for additional effects
+            gsap.set(".wrapper-lines", {
+                autoAlpha: 1
+            });
+            let splitLines = new SplitText(".text-split-lines", { type: "lines" });
+            let lineAnimation = gsap.timeline({ paused: true });
+            
+            // Set initial state for better 3D effect
+           lineAnimation.from(splitLines.lines, {
+                rotationX: 0,
+                opacity: 1,
+                duration: 0.8,
+                stagger: 0.2,
+                ease: "power2.out",
+                transformOrigin: "50% 50% -150",
+                rotationX: -90,
+                rotationY: -80,
+                opacity: 0
+            });
+
+            // Split text into lines for additional effects
+            document.getElementById("start-lines-btn").addEventListener("click", () => {
+                if (linewrapper.style.display === 'none') {
+                    linewrapper.style.display = 'block';
+                    wrapper.style.display = 'none';
+                    wordwrapper.style.display = 'none';
+                }
+                lineAnimation.restart();
+
+            });
+        });
+
+
+    </script>
+</body>
+
+</html>

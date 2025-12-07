@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/GSDevTools.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Staatliches&display=swap');
+
+        :root {
+            --primary-color: #202020;
+            --text-color: #5b5b5b;
+            --code-bg: #f3f4f6;
+        }
+
+        body {
+            font-family: 'Arial', system-ui, -apple-system, sans-serif;
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            padding: 1rem;
+        }
+        .container-project {
+            visibility: hidden;
+        }
+
+        h2 {
+            font-family: 'Staatliches', cursive;
+            font-size: 60px !important;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .icons img {
+            transform: scale(0);
+            position: absolute;
+        }
+    </style>
+
+    <title>Timelines</title>
+</head>
+
+<body>
+
+    <div class="racesWrapper">
+        <section class="mb-12">
+            <div
+                class="container-project rounded-lg flex flex-col w-[880px] h-[380px] items-left justify-center p-10 relative overflow-hidden border-2 border-purple-200 ">
+                <div class="icons absolute right-0 top-0 w-[50%] h-[380px] flex flex-col gap-4 p-4 z-10">
+                    <img class="icon scale-[0.5] top-[-100px] left-[-150px]" src="./assets/brush-svgrepo-com.svg" />
+                    <img class="icon scale-[0.5] top-[-100px]" src="./assets/camera-svgrepo-com.svg" />
+                    <img class="icon scale-[0.5] top-[40px] left-[-40px]" src="./assets/earphone-svgrepo-com.svg" />
+                </div>
+
+                <img src="./assets/project-background.svg" alt="Background Image"
+                    class="bg absolute z-0 top-[-40px] left-0 scale-[1.1]" />
+
+                <div class="bg content z-3 relative pl-[15%] ">
+                    <h2 class="text-1 text-6xl hover-text">Kreative</h2>
+                    <h2 class="text-2 text-6xl hover-text  ">Prozesse</h2>
+                    <p class="mb-4 mt-2 text-[18px]">Finde Insperation in den Dingen, die du liebst.</p>
+                    <button class="btn bg-red-600 text-white px-6 py-3 rounded-full hover:bg-red-700">
+                        Loslegen</button>
+
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+
+    <script>
+        // Timeline Starter File
+        document.addEventListener("DOMContentLoaded", (event) => {
+
+            gsap.registerPlugin(ScrollTrigger);
+// GSDevTools.create();
+            /* gsap.set(".text-1", {opacity: 0 });
+            gsap.set(".text-2", {opacity: 0 }); */
+            
+            // Hier können Sie Ihre Timeline-Animationen erstellen
+            const tl = gsap.timeline({ defaults: { opacity: 0}});
+            tl.from(".container-project", { opacity: 0, duration: 1, autoAlpha: 0 }); // autoAlpha: 0, setzt die visiblity wieder auf show, um das laden des contents beim aufruf der seite zu verhindern
+            tl.from(".text-1", { x: -200,  duration: 1, ease: "back.out" });
+            tl.from(".text-2", { x: 200, duration: 1, ease: "back.out" }, "<");
+            tl.from("p", { y: 80, duration: 1, ease: "back.out" }, "-=0.3");
+            tl.from(".btn", { scale: 1, duration: 1, ease: "bounce.out" }, "-=0.3");
+            tl.to(".icon", { scale: 0.3, stagger: 0.2, opacity: 1, ease: "bounce.out" },"-=0.8");
+
+        });
+    </script>
+
+</body>
+
+</html>
